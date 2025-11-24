@@ -1,0 +1,1593 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ARMENTA - 0-24 Hívj minket bármikor! Weboldalak, mobilalkalmazások, chatbotok és e-kereskedelmi megoldások modern technológiával.">
+    <meta name="keywords" content="weboldal készítés, mobilalkalmazás fejlesztés, chatbot, e-kereskedelem, digitális megoldások, Magyarország">
+    <meta name="author" content="ARMENTA">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="ARMENTA - Digitális Megoldások Amelyek Konvertálnak">
+    <meta property="og:description" content="Professzionális weboldalak és digitális megoldások gyors kivitelezéssel">
+    <meta property="og:type" content="website">
+
+    <title>ARMENTA - Digitális Megoldások Amelyek Konvertálnak</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anybody:wght@300;400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Colors */
+            --color-bg-base: #02030A;
+            --color-bg-deep: #000000;
+            --color-blue-bright: #3B82F6;
+            --color-blue-soft: #60A5FA;
+            --color-blue-dim: #1E40AF;
+            --color-glass-border: rgba(255, 255, 255, 0.15);
+            --color-glass-highlight: rgba(255, 255, 255, 0.08);
+            --color-text-primary: #FFFFFF;
+            --color-text-secondary: rgba(255, 255, 255, 0.7);
+            --color-text-tertiary: rgba(255, 255, 255, 0.5);
+            --color-accent: #3B82F6;
+            --color-success: #10B981;
+            --color-warning: #F59E0B;
+            --color-error: #EF4444;
+
+            /* Spacing */
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 2rem;
+            --spacing-lg: 4rem;
+            --spacing-xl: 6rem;
+
+            /* Typography */
+            --font-size-sm: 0.875rem;
+            --font-size-base: 1rem;
+            --font-size-lg: 1.25rem;
+            --font-size-xl: 1.5rem;
+            --font-size-2xl: 2rem;
+            --font-size-3xl: 3rem;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--color-bg-base);
+            color: var(--color-text-primary);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            line-height: 1.6;
+        }
+
+        /* Animated Background Layer */
+        .bg-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--color-bg-deep);
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .light-streak {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0;
+            will-change: transform, opacity;
+        }
+
+        .light-streak-1 {
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--color-blue-bright) 0%, transparent 70%);
+            top: -10%;
+            left: -10%;
+            animation: float-diagonal-1 18s ease-in-out infinite;
+        }
+
+        .light-streak-2 {
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, var(--color-blue-dim) 0%, transparent 70%);
+            bottom: -15%;
+            right: -15%;
+            animation: float-diagonal-2 22s ease-in-out infinite;
+        }
+
+        .light-streak-3 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, var(--color-blue-soft) 0%, transparent 70%);
+            top: 40%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: pulse-center 16s ease-in-out infinite;
+        }
+
+        .light-streak-4 {
+            width: 700px;
+            height: 400px;
+            background: radial-gradient(ellipse, var(--color-blue-bright) 0%, transparent 70%);
+            top: 60%;
+            left: 10%;
+            animation: float-horizontal 20s ease-in-out infinite;
+        }
+
+        @keyframes float-diagonal-1 {
+            0%, 100% {
+                transform: translate(0, 0);
+                opacity: 0.15;
+            }
+            50% {
+                transform: translate(25vw, 20vh);
+                opacity: 0.25;
+            }
+        }
+
+        @keyframes float-diagonal-2 {
+            0%, 100% {
+                transform: translate(0, 0);
+                opacity: 0.18;
+            }
+            50% {
+                transform: translate(-20vw, -15vh);
+                opacity: 0.28;
+            }
+        }
+
+        @keyframes pulse-center {
+            0%, 100% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 0.12;
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.3);
+                opacity: 0.22;
+            }
+        }
+
+        @keyframes float-horizontal {
+            0%, 100% {
+                transform: translate(0, 0) rotate(0deg);
+                opacity: 0.14;
+            }
+            50% {
+                transform: translate(15vw, -10vh) rotate(5deg);
+                opacity: 0.24;
+            }
+        }
+
+        @keyframes fade-in-up {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float-card {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        /* Reusable Components */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(40px) saturate(180%);
+            -webkit-backdrop-filter: blur(40px) saturate(180%);
+            border: 1px solid var(--color-glass-border);
+            border-radius: 28px;
+            padding: var(--spacing-md);
+            box-shadow:
+                0 8px 32px rgba(0, 0, 0, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            position: relative;
+        }
+
+        .glass-card-sm {
+            border-radius: 18px;
+            padding: var(--spacing-sm) var(--spacing-md);
+        }
+
+        .section {
+            padding: var(--spacing-xl) var(--spacing-md);
+            position: relative;
+            z-index: 1;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Anybody', sans-serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: var(--spacing-md);
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #FFFFFF 0%, rgba(255, 255, 255, 0.85) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+        }
+
+        .section-subtitle {
+            font-size: var(--font-size-lg);
+            color: var(--color-text-secondary);
+            text-align: center;
+            margin-bottom: var(--spacing-lg);
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 1rem 2.25rem;
+            border-radius: 18px;
+            font-size: var(--font-size-base);
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--color-blue-bright) 0%, var(--color-blue-dim) 100%);
+            color: #FFFFFF;
+            box-shadow:
+                0 4px 24px rgba(59, 130, 246, 0.35),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow:
+                0 8px 32px rgba(59, 130, 246, 0.45),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            color: var(--color-text-primary);
+            border: 1px solid var(--color-glass-border);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: var(--spacing-sm) var(--spacing-md);
+            background: rgba(2, 3, 10, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--color-glass-border);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Anybody', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--color-text-primary);
+            text-decoration: none;
+            letter-spacing: -0.02em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: var(--spacing-md);
+            align-items: center;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--color-text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: var(--font-size-sm);
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-text-primary);
+        }
+
+        .nav-cta {
+            padding: 0.75rem 1.5rem;
+            font-size: var(--font-size-sm);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 5px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 2px;
+            background: var(--color-text-primary);
+            transition: all 0.3s;
+        }
+
+        /* Hero Section */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding-top: calc(60px + var(--spacing-md));
+        }
+
+        .hero-content {
+            text-align: center;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: rgba(59, 130, 246, 0.15);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 12px;
+            font-size: var(--font-size-sm);
+            font-weight: 500;
+            margin-bottom: var(--spacing-md);
+            color: var(--color-blue-soft);
+            animation: fade-in-up 1s ease-out 0s both;
+        }
+
+        .badge::before {
+            content: '●';
+            font-size: 0.5rem;
+        }
+
+        .hero-title {
+            font-family: 'Anybody', sans-serif;
+            font-size: clamp(2.5rem, 8vw, 5.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: var(--spacing-md);
+            letter-spacing: -0.03em;
+            background: linear-gradient(135deg, #FFFFFF 0%, rgba(255, 255, 255, 0.85) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fade-in-up 1s ease-out 0.2s both;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.125rem, 3vw, 1.375rem);
+            font-weight: 400;
+            color: var(--color-text-secondary);
+            line-height: 1.6;
+            margin-bottom: var(--spacing-lg);
+            max-width: 640px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fade-in-up 1s ease-out 0.4s both;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-lg);
+            animation: fade-in-up 1s ease-out 0.5s both;
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .hero-stat-value {
+            font-family: 'Anybody', sans-serif;
+            font-size: var(--font-size-2xl);
+            font-weight: 700;
+            color: var(--color-blue-soft);
+            display: block;
+        }
+
+        .hero-stat-label {
+            font-size: var(--font-size-sm);
+            color: var(--color-text-tertiary);
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: var(--spacing-sm);
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fade-in-up 1s ease-out 0.6s both;
+        }
+
+        /* Grid Layouts */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--spacing-md);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-md);
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--spacing-md);
+        }
+
+        /* Feature Card */
+        .feature-card {
+            text-align: center;
+            padding: var(--spacing-lg) var(--spacing-md);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: var(--spacing-sm);
+            display: block;
+        }
+
+        .feature-title {
+            font-family: 'Anybody', sans-serif;
+            font-size: var(--font-size-xl);
+            font-weight: 700;
+            margin-bottom: var(--spacing-xs);
+            color: var(--color-text-primary);
+        }
+
+        .feature-text {
+            color: var(--color-text-secondary);
+            font-size: var(--font-size-base);
+        }
+
+        /* Stats Section */
+        .stat-card {
+            text-align: center;
+            padding: var(--spacing-lg) var(--spacing-md);
+        }
+
+        .stat-number {
+            font-family: 'Anybody', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            color: var(--color-blue-soft);
+            display: block;
+            margin-bottom: var(--spacing-xs);
+            line-height: 1;
+        }
+
+        .stat-label {
+            color: var(--color-text-secondary);
+            font-size: var(--font-size-base);
+        }
+
+        /* Process Steps */
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-lg);
+        }
+
+        .step-card {
+            text-align: center;
+            padding: var(--spacing-md);
+            position: relative;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--color-blue-bright) 0%, var(--color-blue-dim) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Anybody', sans-serif;
+            font-size: var(--font-size-xl);
+            font-weight: 700;
+            margin: 0 auto var(--spacing-sm);
+        }
+
+        .step-title {
+            font-family: 'Anybody', sans-serif;
+            font-size: var(--font-size-lg);
+            font-weight: 700;
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .step-text {
+            color: var(--color-text-secondary);
+            font-size: var(--font-size-sm);
+        }
+
+        /* Testimonial */
+        .testimonial-card {
+            padding: var(--spacing-lg);
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-sm);
+        }
+
+        .testimonial-stars {
+            color: #FCD34D;
+            font-size: 1.25rem;
+        }
+
+        .testimonial-text {
+            color: var(--color-text-secondary);
+            font-size: var(--font-size-base);
+            line-height: 1.7;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            margin-top: var(--spacing-sm);
+        }
+
+        .testimonial-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--color-blue-bright) 0%, var(--color-blue-dim) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.125rem;
+        }
+
+        .testimonial-info {
+            flex: 1;
+        }
+
+        .testimonial-name {
+            font-weight: 600;
+            color: var(--color-text-primary);
+        }
+
+        .testimonial-role {
+            font-size: var(--font-size-sm);
+            color: var(--color-text-tertiary);
+        }
+
+        /* FAQ */
+        .faq-item {
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .faq-question {
+            width: 100%;
+            text-align: left;
+            padding: var(--spacing-md);
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--color-glass-border);
+            border-radius: 18px;
+            color: var(--color-text-primary);
+            font-size: var(--font-size-base);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-question:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .faq-icon {
+            transition: transform 0.3s;
+        }
+
+        .faq-question.active .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out, padding 0.3s;
+            padding: 0 var(--spacing-md);
+            color: var(--color-text-secondary);
+        }
+
+        .faq-answer.active {
+            max-height: 300px;
+            padding: var(--spacing-md);
+        }
+
+        /* Form */
+        .contact-form {
+            max-width: 600px;
+            margin: var(--spacing-lg) auto 0;
+        }
+
+        .form-group {
+            margin-bottom: var(--spacing-md);
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: var(--spacing-xs);
+            color: var(--color-text-primary);
+            font-weight: 500;
+            font-size: var(--font-size-sm);
+        }
+
+        .form-input,
+        .form-textarea,
+        .form-select {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--color-glass-border);
+            border-radius: 12px;
+            color: var(--color-text-primary);
+            font-size: var(--font-size-base);
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus,
+        .form-select:focus {
+            outline: none;
+            border-color: var(--color-blue-soft);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-error {
+            color: var(--color-error);
+            font-size: var(--font-size-sm);
+            margin-top: var(--spacing-xs);
+            display: none;
+        }
+
+        .form-error.active {
+            display: block;
+        }
+
+        .form-success {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid var(--color-success);
+            padding: var(--spacing-md);
+            border-radius: 12px;
+            color: var(--color-success);
+            text-align: center;
+            display: none;
+        }
+
+        .form-success.active {
+            display: block;
+            margin-bottom: var(--spacing-md);
+        }
+
+        /* Footer */
+        footer {
+            position: relative;
+            z-index: 1;
+            padding: var(--spacing-xl) var(--spacing-md) var(--spacing-md);
+            border-top: 1px solid var(--color-glass-border);
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .footer-section h3 {
+            font-family: 'Anybody', sans-serif;
+            font-size: var(--font-size-lg);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .footer-links a {
+            color: var(--color-text-secondary);
+            text-decoration: none;
+            font-size: var(--font-size-sm);
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--color-text-primary);
+        }
+
+        .footer-social {
+            display: flex;
+            gap: var(--spacing-sm);
+            margin-top: var(--spacing-sm);
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--color-glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: var(--color-text-secondary);
+            transition: all 0.3s;
+        }
+
+        .social-icon:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--color-text-primary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: var(--spacing-md);
+            border-top: 1px solid var(--color-glass-border);
+            color: var(--color-text-tertiary);
+            font-size: var(--font-size-sm);
+        }
+
+        /* Integrations Grid */
+        .integrations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-lg);
+        }
+
+        .integration-card {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            transition: transform 0.3s;
+        }
+
+        .integration-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Solution Mockup */
+        .solution-mockup {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(30, 64, 175, 0.1) 100%);
+            border-radius: 18px;
+            padding: var(--spacing-lg);
+            margin-top: var(--spacing-lg);
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-text-tertiary);
+            font-size: var(--font-size-xl);
+            text-align: center;
+        }
+
+        .solution-tags {
+            display: flex;
+            gap: var(--spacing-xs);
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .solution-tag {
+            padding: 0.5rem 1rem;
+            background: rgba(59, 130, 246, 0.15);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 12px;
+            font-size: var(--font-size-sm);
+            color: var(--color-blue-soft);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: rgba(2, 3, 10, 0.95);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                padding: var(--spacing-md);
+                border-bottom: 1px solid var(--color-glass-border);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .section {
+                padding: var(--spacing-lg) var(--spacing-sm);
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: var(--spacing-sm);
+            }
+
+            .hero-cta {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .light-streak {
+                filter: blur(80px);
+            }
+
+            .grid-3,
+            .grid-2,
+            .grid-4 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            :root {
+                --spacing-xl: 4rem;
+                --spacing-lg: 2rem;
+            }
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-layer">
+        <div class="light-streak light-streak-1"></div>
+        <div class="light-streak light-streak-2"></div>
+        <div class="light-streak light-streak-3"></div>
+        <div class="light-streak light-streak-4"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#hero" class="logo">ARMENTA</a>
+            <button class="hamburger" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="#szolgaltatasok">Szolgáltatások</a></li>
+                <li><a href="#elonyok">Előnyök</a></li>
+                <li><a href="#hogyan-mukodik">Hogyan Működik</a></li>
+                <li><a href="#gyik">GYIK</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="#kapcsolat" class="btn btn-primary nav-cta">Ingyenes Konzultáció</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="hero-content">
+            <span class="badge">Digitális Megoldások Amelyek Konvertálnak</span>
+
+            <h1 class="hero-title">Weboldal, Amely<br>Növeli a Bevételed</h1>
+
+            <p class="hero-subtitle">
+                Professzionális digitális megoldások gyors kivitelezéssel. Modern technológiával,
+                hosszú távú támogatással, és bevétel-fókuszú megközelítéssel.
+            </p>
+
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <span class="hero-stat-value">50+</span>
+                    <span class="hero-stat-label">Sikeres Projekt</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-value">3+</span>
+                    <span class="hero-stat-label">Év Tapasztalat</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-value">98%</span>
+                    <span class="hero-stat-label">Ügyfél Elégedettség</span>
+                </div>
+            </div>
+
+            <div class="hero-cta">
+                <a href="#kapcsolat" class="btn btn-primary">Kezdjük El</a>
+                <a href="#elonyok" class="btn btn-secondary">Tudj Meg Többet</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Proof Section -->
+    <section class="section" id="social-proof">
+        <p class="section-subtitle" style="text-align: center;">
+            Megbízható partnerek számára dolgozunk, akik értékelik a minőséget és a gyors eredményeket
+        </p>
+    </section>
+
+    <!-- Key Features Section -->
+    <section class="section fade-in" id="key-features">
+        <h2 class="section-title">Miért Válassz Minket?</h2>
+        <div class="grid-3">
+            <div class="glass-card feature-card">
+                <h3 class="feature-title">Gyors Kivitelezés</h3>
+                <p class="feature-text">Professzionális minőség rekordidő alatt. Nem heteket, hanem napokat várunk.</p>
+            </div>
+            <div class="glass-card feature-card">
+                <h3 class="feature-title">Modern Technológia</h3>
+                <p class="feature-text">Legújabb technológiák és design trendek, amelyek kiemelnek a versenytársak közül.</p>
+            </div>
+            <div class="glass-card feature-card">
+                <h3 class="feature-title">Bevétel-Fókuszú</h3>
+                <p class="feature-text">Nem csak szép, hanem konvertáló megoldások. Mérhető eredmények az első naptól.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section class="section fade-in" id="solution">
+        <h2 class="section-title">Szolgáltatásaink</h2>
+        <p class="section-subtitle">
+            Teljes körű digitális megoldások, amelyek növelik vállalkozásod online jelenlétét
+        </p>
+        <div class="solution-tags">
+            <span class="solution-tag">Weboldalak</span>
+            <span class="solution-tag">Mobilalkalmazások</span>
+            <span class="solution-tag">Chatbotok</span>
+            <span class="solution-tag">E-kereskedelem</span>
+            <span class="solution-tag">SmartQuote</span>
+        </div>
+        <div class="glass-card solution-mockup">
+            <div>
+                Modern, Reszponzív Megoldások
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="section fade-in" id="stats">
+        <div class="grid-4">
+            <div class="glass-card stat-card">
+                <span class="stat-number" data-target="50">0</span>
+                <span class="stat-label">Projektek</span>
+            </div>
+            <div class="glass-card stat-card">
+                <span class="stat-number" data-target="3">0</span>
+                <span class="stat-label">Év Tapasztalat</span>
+            </div>
+            <div class="glass-card stat-card">
+                <span class="stat-number" data-target="98">0</span>
+                <span class="stat-label">Elégedettség %</span>
+            </div>
+            <div class="glass-card stat-card">
+                <span class="stat-number" data-target="7">0</span>
+                <span class="stat-label">Nap Átlagos Szállítás</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="section fade-in" id="elonyok" style="scroll-margin-top: 80px;">
+        <h2 class="section-title">Amit Kínálunk</h2>
+        <p class="section-subtitle">
+            Teljes körű digitális szolgáltatások, amelyek valódi eredményeket hoznak
+        </p>
+        <div class="grid-2">
+            <div class="glass-card feature-card">
+                <h3 class="feature-title">Weboldalak</h3>
+                <p class="feature-text">Reszponzív, modern weboldalak, amelyek tökéletesen működnek minden eszközön és konvertálnak.</p>
+            </div>
+            <div class="glass-card feature-card">
+                <h3 class="feature-title">Mobilalkalmazások</h3>
+                <p class="feature-text">Egyedi iOS és Android alkalmazások, amelyek kiváló felhasználói élményt nyújtanak.</p>
+            </div>
+            <div class="glass-card feature-card">
+                <h3 class="feature-title">Chatbotok</h3>
+                <p class="feature-text">AI-alapú ügyfélszolgálat és lead generálás automatizálva, 24/7 elérhetőséggel.</p>
+            </div>
+            <div class="glass-card feature-card">
+                <h3 class="feature-title">E-kereskedelem</h3>
+                <p class="feature-text">Teljes webshop megoldások fizetési integrációval és készletkezeléssel.</p>
+            </div>
+            <div class="glass-card feature-card">
+                <h3 class="feature-title">SmartQuote Rendszer</h3>
+                <p class="feature-text">Automatizált árajánlat és szerződés rendszer, amely időt és pénzt takarít meg.</p>
+            </div>
+            <div class="glass-card feature-card">
+                <h3 class="feature-title">Hosszú Távú Támogatás</h3>
+                <p class="feature-text">Nem hagyunk egyedül az indítás után. Folyamatos karbantartás és fejlesztés.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="section fade-in" id="hogyan-mukodik" style="scroll-margin-top: 80px;">
+        <h2 class="section-title">Hogyan Működik?</h2>
+        <p class="section-subtitle">
+            Egyszerű, átlátható folyamat a sikeres projekthez
+        </p>
+        <div class="process-steps">
+            <div class="glass-card step-card">
+                <div class="step-number">1</div>
+                <h3 class="step-title">Konzultáció</h3>
+                <p class="step-text">Ingyenes, kötelezettség nélküli konzultáció, ahol megismerjük céljaidat és igényeidet.</p>
+            </div>
+            <div class="glass-card step-card">
+                <div class="step-number">2</div>
+                <h3 class="step-title">Tervezés</h3>
+                <p class="step-text">Egyedi stratégia kidolgozása, amely tökéletesen illeszkedik vállalkozásodhoz.</p>
+            </div>
+            <div class="glass-card step-card">
+                <div class="step-number">3</div>
+                <h3 class="step-title">Fejlesztés</h3>
+                <p class="step-text">Modern technológiákkal készítjük el megoldásodat gyors kivitelezéssel.</p>
+            </div>
+            <div class="glass-card step-card">
+                <div class="step-number">4</div>
+                <h3 class="step-title">Indítás</h3>
+                <p class="step-text">Teljes támogatással élesítjük a projektet és segítünk a növekedésben.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Integrations Section -->
+    <section class="section fade-in" id="integraciok">
+        <h2 class="section-title">Integrációk</h2>
+        <p class="section-subtitle">
+            Zökkenőmentes integráció a legnépszerűbb eszközökkel
+        </p>
+        <div class="integrations-grid">
+            <div class="glass-card integration-card">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+                    <line x1="1" y1="10" x2="23" y2="10"></line>
+                </svg>
+            </div>
+            <div class="glass-card integration-card">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="20" x2="18" y2="10"></line>
+                    <line x1="12" y1="20" x2="12" y2="4"></line>
+                    <line x1="6" y1="20" x2="6" y2="14"></line>
+                </svg>
+            </div>
+            <div class="glass-card integration-card">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+            </div>
+            <div class="glass-card integration-card">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                </svg>
+            </div>
+            <div class="glass-card integration-card">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path>
+                </svg>
+            </div>
+            <div class="glass-card integration-card">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section fade-in" id="testimonials">
+        <h2 class="section-title">Ügyfeleink Mondják</h2>
+        <p class="section-subtitle">
+            Hiteles történetek mérhető eredményekkel
+        </p>
+        <div class="grid-2">
+            <div class="glass-card testimonial-card">
+                <div class="testimonial-stars">5.0 / 5.0</div>
+                <p class="testimonial-text">
+                    "Az ARMENTA csapata fantasztikus munkát végzett. Az új weboldalunk indítása után
+                    a konverziós arányunk 45%-kal nőtt. Profi, gyors és eredményes."
+                </p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">NK</div>
+                    <div class="testimonial-info">
+                        <div class="testimonial-name">Nagy Katalin</div>
+                        <div class="testimonial-role">Ügyvezető, TechStart Kft.</div>
+                    </div>
+                </div>
+            </div>
+            <div class="glass-card testimonial-card">
+                <div class="testimonial-stars">5.0 / 5.0</div>
+                <p class="testimonial-text">
+                    "A mobilalkalmazásunk fejlesztése során minden elvárásunkat teljesítették.
+                    A kommunikáció kiváló volt, és határidőre kaptuk meg a kész terméket."
+                </p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">KP</div>
+                    <div class="testimonial-info">
+                        <div class="testimonial-name">Kovács Péter</div>
+                        <div class="testimonial-role">Marketing Igazgató, Digital Wave</div>
+                    </div>
+                </div>
+            </div>
+            <div class="glass-card testimonial-card">
+                <div class="testimonial-stars">5.0 / 5.0</div>
+                <p class="testimonial-text">
+                    "A SmartQuote rendszer bevezetése után az árajánlat készítési időnk
+                    75%-kal csökkent. Nem tudom, hogyan dolgoztunk nélküle eddig!"
+                </p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">SÉ</div>
+                    <div class="testimonial-info">
+                        <div class="testimonial-name">Szabó Éva</div>
+                        <div class="testimonial-role">Értékesítési Vezető, ProSolutions</div>
+                    </div>
+                </div>
+            </div>
+            <div class="glass-card testimonial-card">
+                <div class="testimonial-stars">5.0 / 5.0</div>
+                <p class="testimonial-text">
+                    "Kiváló ügyfélszolgálat, modern design és stabil működés.
+                    Az e-kereskedelmi platformunk tökéletesen megfelel az igényeinknek."
+                </p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">TM</div>
+                    <div class="testimonial-info">
+                        <div class="testimonial-name">Tóth Márton</div>
+                        <div class="testimonial-role">Tulajdonos, FashionHub</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section fade-in" id="gyik" style="scroll-margin-top: 80px;">
+        <h2 class="section-title">Gyakori Kérdések</h2>
+        <p class="section-subtitle">
+            Tisztázd a kétségeidet egyszerű, világos válaszokkal
+        </p>
+        <div style="max-width: 800px; margin: var(--spacing-lg) auto 0;">
+            <div class="faq-item">
+                <button class="faq-question">
+                    <span>Mennyi időbe telik egy projekt?</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    Egy átlagos weboldal projekt 5-10 munkanapot vesz igénybe, míg komplexebb alkalmazások
+                    3-6 hetet. A pontos időkeretet az első konzultáción egyeztetjük.
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">
+                    <span>Mennyibe kerül egy weboldal?</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    Az árak projekt függőek és 500.000 Ft-tól indulnak. Minden projekt egyedi,
+                    ezért személyre szabott árajánlatot készítünk az igények alapján.
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">
+                    <span>Milyen technológiákat használtok?</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    Modern technológiákat használunk: React, Next.js, Node.js, TypeScript a weboldalakhoz,
+                    React Native a mobilalkalmazásokhoz, és AI-alapú megoldásokat a chatbotokhoz.
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">
+                    <span>Van garancia a munkátokra?</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    Igen, minden projektünkre 30 napos garanciát adunk az indítás után. Ezen felül
+                    hosszú távú karbantartási csomagokat is kínálunk.
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">
+                    <span>Kell-e előleg a projekt indításához?</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    Igen, általában 30-50% előleget kérünk a projekt indításakor, a fennmaradó összeget
+                    pedig az átadáskor kell fizetni. Rugalmas fizetési lehetőségeket is biztosítunk.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact CTA Section -->
+    <section class="section fade-in" id="kapcsolat" style="scroll-margin-top: 80px;">
+        <h2 class="section-title">Kezdjük El Együtt</h2>
+        <p class="section-subtitle">
+            Ingyenes konzultáció, kötelezettség nélkül. Beszéljük meg, hogyan segíthetünk növelni vállalkozásod online jelenlétét.
+        </p>
+
+        <div class="glass-card" style="max-width: 700px; margin: var(--spacing-lg) auto; padding: var(--spacing-lg);">
+            <div class="form-success" id="formSuccess">
+                ✓ Köszönjük az üzeneted! Hamarosan felvesszük veled a kapcsolatot.
+            </div>
+
+            <form class="contact-form" id="contactForm">
+                <div class="form-group">
+                    <label class="form-label" for="name">Név *</label>
+                    <input type="text" id="name" name="name" class="form-input" required>
+                    <span class="form-error" id="nameError">Kérjük add meg a neved</span>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="email">Email *</label>
+                    <input type="email" id="email" name="email" class="form-input" required>
+                    <span class="form-error" id="emailError">Kérjük adj meg egy érvényes email címet</span>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="phone">Telefon</label>
+                    <input type="tel" id="phone" name="phone" class="form-input">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="service">Szolgáltatás</label>
+                    <select id="service" name="service" class="form-select">
+                        <option value="">Válassz szolgáltatást...</option>
+                        <option value="weboldal">Weboldal</option>
+                        <option value="mobilalkalmazas">Mobilalkalmazás</option>
+                        <option value="chatbot">Chatbot</option>
+                        <option value="e-kereskedelem">E-kereskedelem</option>
+                        <option value="smartquote">SmartQuote</option>
+                        <option value="egyeb">Egyéb</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="message">Üzenet *</label>
+                    <textarea id="message" name="message" class="form-textarea" required></textarea>
+                    <span class="form-error" id="messageError">Kérjük írj egy rövid üzenetet</span>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    Ingyenes Konzultáció Kérése
+                </button>
+            </form>
+
+            <div style="text-align: center; margin-top: var(--spacing-lg); padding-top: var(--spacing-md); border-top: 1px solid var(--color-glass-border);">
+                <p style="color: var(--color-text-secondary); margin-bottom: var(--spacing-sm);">
+                    Vagy vedd fel velünk a kapcsolatot közvetlenül:
+                </p>
+                <p style="color: var(--color-text-primary); margin-bottom: var(--spacing-xs);">
+                    Email: info@armenta.hu
+                </p>
+                <p style="color: var(--color-text-primary);">
+                    Telefon: +36 1 234 5678
+                </p>
+                <div style="margin-top: var(--spacing-md);">
+                    <span class="solution-tag">Töltsd le: 23 Pontos Website Indítási Checklist</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3>ARMENTA</h3>
+                    <p style="color: var(--color-text-secondary); font-size: var(--font-size-sm); margin-top: var(--spacing-xs);">
+                        Digitális megoldások, amelyek konvertálnak.
+                    </p>
+                    <div class="footer-social">
+                        <a href="#" class="social-icon" aria-label="X (Twitter)">X</a>
+                        <a href="#" class="social-icon" aria-label="GitHub">GH</a>
+                        <a href="#" class="social-icon" aria-label="Instagram">IG</a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Szolgáltatások</h3>
+                    <ul class="footer-links">
+                        <li><a href="#szolgaltatasok">Weboldalak</a></li>
+                        <li><a href="#szolgaltatasok">Mobilalkalmazások</a></li>
+                        <li><a href="#szolgaltatasok">Chatbotok</a></li>
+                        <li><a href="#szolgaltatasok">E-kereskedelem</a></li>
+                        <li><a href="#szolgaltatasok">SmartQuote</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Cég</h3>
+                    <ul class="footer-links">
+                        <li><a href="#elonyok">Rólunk</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="#kapcsolat">Kapcsolat</a></li>
+                        <li><a href="#gyik">GYIK</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Jogi</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Adatvédelem</a></li>
+                        <li><a href="#">Általános Szerződési Feltételek</a></li>
+                        <li><a href="#">Cookie Szabályzat</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                © 2024 ARMENTA. Minden jog fenntartva.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // FAQ Accordion
+        document.querySelectorAll('.faq-question').forEach(button => {
+            button.addEventListener('click', () => {
+                const answer = button.nextElementSibling;
+                const isActive = button.classList.contains('active');
+
+                // Close all FAQs
+                document.querySelectorAll('.faq-question').forEach(q => {
+                    q.classList.remove('active');
+                    q.nextElementSibling.classList.remove('active');
+                });
+
+                // Open clicked FAQ if it was closed
+                if (!isActive) {
+                    button.classList.add('active');
+                    answer.classList.add('active');
+                }
+            });
+        });
+
+        // Stats Counter Animation
+        const observeStats = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = parseInt(entry.target.dataset.target);
+                    animateCounter(entry.target, target);
+                    observeStats.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.stat-number').forEach(stat => {
+            observeStats.observe(stat);
+        });
+
+        function animateCounter(element, target) {
+            let current = 0;
+            const increment = target / 50;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target + (element.textContent.includes('%') ? '' : '+');
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current);
+                }
+            }, 30);
+        }
+
+        // Scroll Fade-in Animation
+        const observeFadeIn = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observeFadeIn.observe(el);
+        });
+
+        // Contact Form Validation and Submission
+        const contactForm = document.getElementById('contactForm');
+        const formSuccess = document.getElementById('formSuccess');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // Clear previous errors
+            document.querySelectorAll('.form-error').forEach(error => {
+                error.classList.remove('active');
+            });
+
+            let isValid = true;
+
+            // Validate name
+            const name = document.getElementById('name');
+            if (name.value.trim() === '') {
+                document.getElementById('nameError').classList.add('active');
+                isValid = false;
+            }
+
+            // Validate email
+            const email = document.getElementById('email');
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email.value.trim())) {
+                document.getElementById('emailError').classList.add('active');
+                isValid = false;
+            }
+
+            // Validate message
+            const message = document.getElementById('message');
+            if (message.value.trim() === '') {
+                document.getElementById('messageError').classList.add('active');
+                isValid = false;
+            }
+
+            if (isValid) {
+                // Show success message
+                formSuccess.classList.add('active');
+
+                // Log form data (ready for backend integration)
+                const formData = {
+                    name: name.value.trim(),
+                    email: email.value.trim(),
+                    phone: document.getElementById('phone').value.trim(),
+                    service: document.getElementById('service').value,
+                    message: message.value.trim()
+                };
+                console.log('Form submitted:', formData);
+
+                // Reset form
+                contactForm.reset();
+
+                // Hide success message after 5 seconds
+                setTimeout(() => {
+                    formSuccess.classList.remove('active');
+                }, 5000);
+            }
+        });
+    </script>
+</body>
+</html>
